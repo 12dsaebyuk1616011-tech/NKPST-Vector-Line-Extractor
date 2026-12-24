@@ -213,10 +213,10 @@ textarea.m-ta::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#29f5e7
   </div>
 </div>
 
-<div id="nkpstJsonDropModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
-  <div style="width:600px;max-width:94vw;min-height:280px;background:#260B2C;border:4px dashed #00E5D6;border-radius:24px;box-shadow:0 0 45px rgba(0,229,214,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;cursor:pointer;position:relative" onclick="document.getElementById('nkpstJsonPicker').click()">
+<div id="nkpstJsonDropModal" class="modal-bg" ondragover="event.preventDefault()" ondrop="event.preventDefault()" onclick="if(event.target===this)this.classList.remove('open')">
+  <div ondragover="event.preventDefault();this.style.borderColor='#CB00FA';" ondragleave="this.style.borderColor='#00E5D6';" ondrop="event.preventDefault();this.style.borderColor='#00E5D6';if(event.dataTransfer.files[0])loadVaultFile(event.dataTransfer.files[0]);" style="width:600px;max-width:94vw;min-height:280px;background:#260B2C;border:4px dashed #00E5D6;border-radius:24px;box-shadow:0 0 45px rgba(0,229,214,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;cursor:pointer;position:relative" onclick="document.getElementById('nkpstJsonPicker').click()">
     <button type="button" class="btn" style="position:absolute;top:16px;right:18px" onclick="event.stopPropagation();document.getElementById('nkpstJsonDropModal').classList.remove('open')">✕</button>
-    <div style="font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:#FFF;margin-bottom:10px">DRAG &amp; DROP EXTRACTOR VAULT (.JSON)</div>
+    <div style="font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:#FFF;margin-bottom:10px">DRAG &amp; DROP VAULT (.JSON)</div>
     <input type="file" id="nkpstJsonPicker" accept=".json" style="display:none" onchange="loadVaultFile(this.files[0])"/>
   </div>
 </div>
@@ -493,4 +493,6 @@ window.downloadSelectedFormats = () => {
   getEl("dlFormatMenu")?.classList.remove("open");
 };
 /* === END VECTOR JS PART 2/2 (100% COMPLETE) === */
+
+window.addEventListener("dragover", e => e.preventDefault()); window.addEventListener("drop", e => e.preventDefault());
 </script>
